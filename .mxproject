@@ -45,6 +45,6 @@ ThirdPartyIpNumber=1
 ThirdPartyIpName#0=STMicroelectronics.X-CUBE-ALGOBUILD.1.5.0
 
 [ThirdPartyIp#STMicroelectronics.X-CUBE-ALGOBUILD.1.5.0]
-library=..\Middlewares\ST\ARM\DSP\Lib\libarm_cortexM4lf_math.a;
+library=..\Middlewares\ST\ARM\DSP\Lib\arm_cortexM4lf_math.lib;
 header=..\Middlewares\ST\ARM\DSP\Inc\arm_math.h;
 

@@ -229,6 +229,20 @@ void USART1_IRQHandler(void)
 }
 
 /**
+  * @brief This function handles HRTIM master timer global interrupt.
+  */
+void HRTIM1_Master_IRQHandler(void)
+{
+  /* USER CODE BEGIN HRTIM1_Master_IRQn 0 */
+
+  /* USER CODE END HRTIM1_Master_IRQn 0 */
+  HAL_HRTIM_IRQHandler(&hhrtim1,HRTIM_TIMERINDEX_MASTER);
+  /* USER CODE BEGIN HRTIM1_Master_IRQn 1 */
+
+  /* USER CODE END HRTIM1_Master_IRQn 1 */
+}
+
+/**
   * @brief This function handles HRTIM timer A global interrupt.
   */
 void HRTIM1_TIMA_IRQHandler(void)
@@ -240,6 +254,20 @@ void HRTIM1_TIMA_IRQHandler(void)
   /* USER CODE BEGIN HRTIM1_TIMA_IRQn 1 */
 
   /* USER CODE END HRTIM1_TIMA_IRQn 1 */
+}
+
+/**
+  * @brief This function handles HRTIM timer C global interrupt.
+  */
+void HRTIM1_TIMC_IRQHandler(void)
+{
+  /* USER CODE BEGIN HRTIM1_TIMC_IRQn 0 */
+
+  /* USER CODE END HRTIM1_TIMC_IRQn 0 */
+  HAL_HRTIM_IRQHandler(&hhrtim1,HRTIM_TIMERINDEX_TIMER_C);
+  /* USER CODE BEGIN HRTIM1_TIMC_IRQn 1 */
+
+  /* USER CODE END HRTIM1_TIMC_IRQn 1 */
 }
 
 /* USER CODE BEGIN 1 */

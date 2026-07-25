@@ -49,10 +49,10 @@ void Get_Mid(MID *mid,uint16_t adc_value)
 
 void ADC_to_value(void)
 {
-	real_data.UO_1 = (float)(AD_value[0] - real_data.UO_offest) / UO_coefficient;
-	real_data.IO_1 = (float)(AD_value[1] - real_data.IO_offest) / IO_coefficient;
-	real_data.UO_2 = (float)(AD_value[2] - real_data.UO_offest) / UO_coefficient;
-	real_data.IO_2 = (float)(AD_value[3] - real_data.IO_offest) / IO_coefficient;
+//	real_data.UO_1 = (float)(AD_value[0] - real_data.UO1_offest) / UO_coefficient;
+//	real_data.IO_1 = (float)(AD_value[1] - real_data.IO1_offest) / IO_coefficient;
+	real_data.UO_2 = (float)(AD_value[2] - real_data.UO2_offest) / UO_coefficient;
+	real_data.IO_2 = (float)(AD_value[3] - real_data.IO2_offest) / IO_coefficient;
 //  real_data.DC = (float)(AD_value[2] - 0 ) * 3.3f * DC_coefficient /4096.0f;
 //  real_data.UG = (float)(AD_value[3]- real_data.UG_offest) / UG_coefficient;	
 	
@@ -63,14 +63,16 @@ void ADC_to_value(void)
 //	real_data.TEMP_2 = -152.25f*y*y*y*y*y+814.25f*y*y*y*y-1666.5f*y*y*y+1629.4f*y*y-825.12f*y+271.68f;
 	
 //******************实时计算中值*******************************************	
-	Get_Mid(&mymid_UO_1,AD_value[0]); //输出电压
-	Get_Mid(&mymid_IO_1,AD_value[1]); //输出电流
+//	Get_Mid(&mymid_UO_1,AD_value[0]); //输出电压
+//	Get_Mid(&mymid_IO_1,AD_value[1]); //输出电流
 	Get_Mid(&mymid_UO_2,AD_value[2]); //输出电压
 	Get_Mid(&mymid_IO_2,AD_value[3]); //输出电流
 		
 //******************更新中值*******************************************	
-	real_data.UO_offest = mymid_UO_1.result;
-	real_data.IO_offest = mymid_IO_1.result;
+//	real_data.UO1_offest = mymid_UO_1.result;
+//	real_data.IO1_offest = mymid_IO_1.result;
+	real_data.UO2_offest = mymid_UO_2.result;
+	real_data.IO2_offest = mymid_IO_2.result;
 
 }
 

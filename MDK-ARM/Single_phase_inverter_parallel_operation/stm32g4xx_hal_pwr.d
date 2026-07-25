@@ -5,12 +5,12 @@ single_phase_inverter_parallel_operation\stm32g4xx_hal_pwr.o: ../Drivers/STM32G4
 single_phase_inverter_parallel_operation\stm32g4xx_hal_pwr.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h
 single_phase_inverter_parallel_operation\stm32g4xx_hal_pwr.o: ../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h
 single_phase_inverter_parallel_operation\stm32g4xx_hal_pwr.o: ../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g474xx.h
-single_phase_inverter_parallel_operation\stm32g4xx_hal_pwr.o: E:\Keil5\ARM\PACK\ARM\CMSIS\5.9.0\CMSIS\Core\Include\core_cm4.h
+single_phase_inverter_parallel_operation\stm32g4xx_hal_pwr.o: ../Drivers/CMSIS/Include/core_cm4.h
 single_phase_inverter_parallel_operation\stm32g4xx_hal_pwr.o: E:\Keil5\ARM\ARMCC\Bin\..\include\stdint.h
-single_phase_inverter_parallel_operation\stm32g4xx_hal_pwr.o: E:\Keil5\ARM\PACK\ARM\CMSIS\5.9.0\CMSIS\Core\Include\cmsis_version.h
-single_phase_inverter_parallel_operation\stm32g4xx_hal_pwr.o: E:\Keil5\ARM\PACK\ARM\CMSIS\5.9.0\CMSIS\Core\Include\cmsis_compiler.h
-single_phase_inverter_parallel_operation\stm32g4xx_hal_pwr.o: E:\Keil5\ARM\PACK\ARM\CMSIS\5.9.0\CMSIS\Core\Include\cmsis_armcc.h
-single_phase_inverter_parallel_operation\stm32g4xx_hal_pwr.o: E:\Keil5\ARM\PACK\ARM\CMSIS\5.9.0\CMSIS\Core\Include\mpu_armv7.h
+single_phase_inverter_parallel_operation\stm32g4xx_hal_pwr.o: ../Drivers/CMSIS/Include/cmsis_version.h
+single_phase_inverter_parallel_operation\stm32g4xx_hal_pwr.o: ../Drivers/CMSIS/Include/cmsis_compiler.h
+single_phase_inverter_parallel_operation\stm32g4xx_hal_pwr.o: ../Drivers/CMSIS/Include/cmsis_armcc.h
+single_phase_inverter_parallel_operation\stm32g4xx_hal_pwr.o: ../Drivers/CMSIS/Include/mpu_armv7.h
 single_phase_inverter_parallel_operation\stm32g4xx_hal_pwr.o: ../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h
 single_phase_inverter_parallel_operation\stm32g4xx_hal_pwr.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h
 single_phase_inverter_parallel_operation\stm32g4xx_hal_pwr.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h

@@ -27,8 +27,10 @@ typedef struct
 	float UG;
 	float TEMP_1;
 	float TEMP_2;
-	uint16_t IO_offest;
-	uint16_t UO_offest;
+	uint16_t IO1_offest;
+	uint16_t UO1_offest;
+	uint16_t IO2_offest;
+	uint16_t UO2_offest;
 	uint16_t UG_offest;
 }REAL_DATA;
 

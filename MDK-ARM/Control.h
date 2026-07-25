@@ -24,8 +24,11 @@ extern uint16_t relay_cnt;
 extern Grid_State currentState;
 
 void Sine_wave_Init(void);
-void v_control_Li(void);
-void i_control_Li(void);
+void v_control_Li_1(void);
+void i_control_Li_1(void);
+void v_control_Li_2(void);
+void i_control_Li_2(void);
+
 void v_control_Bing(void);
 void i_control_Bing(void);
 void protect(void);

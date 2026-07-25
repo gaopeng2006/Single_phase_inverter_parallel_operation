@@ -6,6 +6,7 @@
 "single_phase_inverter_parallel_operation\pll.o"
 "single_phase_inverter_parallel_operation\qpr.o"
 "single_phase_inverter_parallel_operation\uart.o"
+"single_phase_inverter_parallel_operation\pq.o"
 "single_phase_inverter_parallel_operation\main.o"
 "single_phase_inverter_parallel_operation\gpio.o"
 "single_phase_inverter_parallel_operation\adc.o"

@@ -1,0 +1,6 @@
+#include "stm32g4xx_hal.h"
+#include "QPR.h"
+#include "Control.h"
+#include "adc_switch.h"
+#include "arm_math.h"
+#include "PLL.h"
