@@ -17,8 +17,10 @@
  */
 
 
-PR pr_v_ac = { 0 };
-PR pr_i_ac = { 0 };
+PR pr_v_ac_1 = { 0 };
+PR pr_i_ac_1 = { 0 };
+PR pr_v_ac_2 = { 0 };
+PR pr_i_ac_2 = { 0 };
 
 
 void PR_init(PR *p,float Kp,float Kr,float Ts,float wc, float wo)

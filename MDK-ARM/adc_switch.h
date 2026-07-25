@@ -19,8 +19,10 @@ typedef struct
 
 typedef struct
 {
-	float UO;
-	float IO;
+	float UO_1;
+	float IO_1;
+	float UO_2;
+	float IO_2;
 	float DC;
 	float UG;
 	float TEMP_1;
@@ -43,7 +45,7 @@ typedef struct
 	 float RMS_Value;						//有效值
 }RMS_DATA;		
 
-//目标值结构体
+
 typedef struct
 {
 	uint16_t reference;
@@ -52,8 +54,10 @@ typedef struct
 
 
 extern REAL_DATA real_data;
-extern MID mymid_UO;
-extern MID mymid_IO;
+extern MID mymid_UO_1;
+extern MID mymid_IO_1;
+extern MID mymid_UO_2;
+extern MID mymid_IO_2;
 extern MID mymid_UG;
 extern RMS_DATA myrms_UO;
 extern RMS_DATA myrms_IO;

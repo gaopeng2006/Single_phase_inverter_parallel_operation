@@ -31,37 +31,37 @@ void Sine_wave_Init(void)
 
 void v_control_Li()
 {	
-	//*******开环*************************************************
-//		pr_v_ac.out = sine_wave[count];
+	//*******????*************************************************
+//		pr_v_ac_1.out = sine_wave[count];
 //		count++;
 //		if(count>=400){count -= 400;}
-	//*******闭环*************************************************
+	//*******???*************************************************
 		ref_f.reference = 50;
 		float v_reference = arm_sin_f32(theta) * 1.414214f *  10.0f; //有效值目标设定  * (V)
 		theta = theta + 2 * 3.1415926f * 50 * 0.00005f; //频率50Hz  可改变
 		if(theta > 6.2831853f) theta -= 6.2831853f;
 		
-		pr_v_ac.vi = (v_reference - real_data.UO) ; //PR控制器 误差输入信号
-		PR_calc(&pr_v_ac); 	//PR控制器计算
-//		pr_v_ac.out = pr_v_ac.vo * 4250 + 4250; //4250校准CCR
+		pr_v_ac_1.vi = (v_reference - real_data.UO_1) ; //PR控制器 误差输入信号
+		PR_calc(&pr_v_ac_1); 	//PR控制器计算
+//		pr_v_ac_1.out = pr_v_ac_1.vo * 4250 + 4250; //4250校准CCR
 //		
 //		
-//		HRTIM1->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_A].CMP1xR = pr_v_ac.out;//调制波载入 单环直接载入  双环需要注释
-//		HRTIM1->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_B].CMP1xR = pr_v_ac.out;
+//		HRTIM1->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_A].CMP1xR = pr_v_ac_1.out;//调制波载入 单环直接载入  双环需要注释
+//		HRTIM1->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_B].CMP1xR = pr_v_ac_1.out;
 }
 
 void i_control_Li()
 {
-		float i_reference = pr_v_ac.vo;
+		float i_reference = pr_v_ac_1.vo;
 		
-		pr_i_ac.vi = (i_reference - real_data.IO) * 1.0f; //PR输入误差信号
+		pr_i_ac_1.vi = (i_reference - real_data.IO_1) * 1.0f; //PR输入误差信号
 	
-		PR_calc(&pr_i_ac); //PR控制器计算
+		PR_calc(&pr_i_ac_1); //PR控制器计算
 	
-		pr_i_ac.out =pr_i_ac.vo * 4250 + 4250;
+		pr_i_ac_1.out =pr_i_ac_1.vo * 4250 + 4250;
 	
-		HRTIM1->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_A].CMP1xR = pr_i_ac.out;//调制波载入
-		HRTIM1->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_B].CMP1xR = pr_i_ac.out;
+		HRTIM1->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_A].CMP1xR = pr_i_ac_1.out;//调制波载入
+		HRTIM1->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_B].CMP1xR = pr_i_ac_1.out;
 	
 }
 
@@ -71,10 +71,10 @@ void v_control_Bing()
 		PLL_Update(&sogi_B);
 		SOGI_Frequency_Update(&sogi_B);
 		
-		pr_v_ac.out = real_data.UG / 1.0f * 4250 + 4250;
+		pr_v_ac_1.out = real_data.UG / 1.0f * 4250 + 4250;
 	
-		HRTIM1->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_A].CMP1xR = pr_v_ac.out;
-		HRTIM1->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_B].CMP1xR = pr_v_ac.out;
+		HRTIM1->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_A].CMP1xR = pr_v_ac_1.out;
+		HRTIM1->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_B].CMP1xR = pr_v_ac_1.out;
 	
 
 }
@@ -87,19 +87,19 @@ void i_control_Bing()
 	
 			ref_i.reference = 1.0f * 1.414f * arm_sin_f32(sogi_B.theta);
 				
-			pr_i_ac.vi = ref_i.reference - real_data.IO;
+			pr_i_ac_1.vi = ref_i.reference - real_data.IO_1;
 	
-			PR_calc(&pr_i_ac);
+			PR_calc(&pr_i_ac_1);
 	
-			pr_i_ac.out = (real_data.UG + pr_i_ac.vo) / 1.0f * 4250 + 4250;
+			pr_i_ac_1.out = (real_data.UG + pr_i_ac_1.vo) / 1.0f * 4250 + 4250;
 
-			HRTIM1->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_A].CMP1xR = pr_i_ac.out;
-			HRTIM1->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_B].CMP1xR = pr_i_ac.out;
+			HRTIM1->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_A].CMP1xR = pr_i_ac_1.out;
+			HRTIM1->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_B].CMP1xR = pr_i_ac_1.out;
 }
 
 void protect(void)
 {
-	if((real_data.IO >= 3.0f)||(real_data.IO <= -3.0f))
+	if((real_data.IO_1 >= 3.0f)||(real_data.IO_1 <= -3.0f))
 	{
 		HAL_HRTIM_WaveformOutputStop(&hhrtim1, HRTIM_OUTPUT_TA1|HRTIM_OUTPUT_TA2); //关闭TIMER_A的波形输出
 		HAL_HRTIM_WaveformOutputStop(&hhrtim1, HRTIM_OUTPUT_TB1|HRTIM_OUTPUT_TB2); //关闭TIMER_E的波形输出

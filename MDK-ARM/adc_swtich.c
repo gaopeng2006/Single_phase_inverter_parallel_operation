@@ -3,8 +3,10 @@
 #include "arm_math.h"
 
 REAL_DATA real_data;
-MID mymid_UO ;
-MID mymid_IO ;
+MID mymid_UO_1 ;
+MID mymid_IO_1 ;
+MID mymid_UO_2 ;
+MID mymid_IO_2 ;
 MID mymid_UG ;
 RMS_DATA myrms_UO ;
 RMS_DATA myrms_IO ;
@@ -37,16 +39,20 @@ void Get_Mid(MID *mid,uint16_t adc_value)
 }
 
 /**
- * @param AD_value 0   UO   //采样通道对应采样值（可改）
- * @param AD_value 1   IO
- * @param AD_value 2   DC
- * @param AD_value 3   UG
+ * @param AD_value 0   UO_1   //采样通道对应采样值（可改）
+ * @param AD_value 1   IO_1
+ * @param AD_value 2   UO_2
+ * @param AD_value 3   IO_2
+ * @param AD_value 4   DC
+ * @param AD_value 5   UG
  */
 
 void ADC_to_value(void)
 {
-	real_data.UO = (float)(AD_value[0] - real_data.UO_offest) / UO_coefficient;
-	real_data.IO = (float)(AD_value[1] - real_data.IO_offest) / IO_coefficient;
+	real_data.UO_1 = (float)(AD_value[0] - real_data.UO_offest) / UO_coefficient;
+	real_data.IO_1 = (float)(AD_value[1] - real_data.IO_offest) / IO_coefficient;
+	real_data.UO_2 = (float)(AD_value[2] - real_data.UO_offest) / UO_coefficient;
+	real_data.IO_2 = (float)(AD_value[3] - real_data.IO_offest) / IO_coefficient;
 //  real_data.DC = (float)(AD_value[2] - 0 ) * 3.3f * DC_coefficient /4096.0f;
 //  real_data.UG = (float)(AD_value[3]- real_data.UG_offest) / UG_coefficient;	
 	
@@ -57,12 +63,14 @@ void ADC_to_value(void)
 //	real_data.TEMP_2 = -152.25f*y*y*y*y*y+814.25f*y*y*y*y-1666.5f*y*y*y+1629.4f*y*y-825.12f*y+271.68f;
 	
 //******************实时计算中值*******************************************	
-	Get_Mid(&mymid_UO,AD_value[0]); //输出电压
-	Get_Mid(&mymid_IO,AD_value[1]); //输出电流
+	Get_Mid(&mymid_UO_1,AD_value[0]); //输出电压
+	Get_Mid(&mymid_IO_1,AD_value[1]); //输出电流
+	Get_Mid(&mymid_UO_2,AD_value[2]); //输出电压
+	Get_Mid(&mymid_IO_2,AD_value[3]); //输出电流
 		
 //******************更新中值*******************************************	
-	real_data.UO_offest = mymid_UO.result;
-	real_data.IO_offest = mymid_IO.result;
+	real_data.UO_offest = mymid_UO_1.result;
+	real_data.IO_offest = mymid_IO_1.result;
 
 }
 

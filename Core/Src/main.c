@@ -57,7 +57,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-uint16_t AD_value[4];
+uint16_t AD_value[6];
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -107,30 +107,42 @@ int main(void)
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
 		/*------------------------------------------HRTIM---------------------------------------------------*/
-	__HAL_HRTIM_TIMER_ENABLE_IT(&hhrtim1,HRTIM_TIMERINDEX_TIMER_A,HRTIM_TIM_IT_REP);//ÈáçÂ§çËÆ°Êï∞
+	__HAL_HRTIM_TIMER_ENABLE_IT(&hhrtim1,HRTIM_TIMERINDEX_TIMER_A,HRTIM_TIM_IT_REP);//÷ÿ∏¥º∆ ˝
 	HAL_HRTIM_WaveformCounterStart(&hhrtim1, HRTIM_TIMERID_TIMER_A );
 	HAL_HRTIM_WaveformCounterStart(&hhrtim1, HRTIM_TIMERID_TIMER_B );
+//  HAL_HRTIM_WaveformCounterStart(&hhrtim1, HRTIM_TIMERID_TIMER_C );
+//  HAL_HRTIM_WaveformCounterStart(&hhrtim1, HRTIM_TIMERID_TIMER_D ); 
 	HAL_HRTIM_WaveformCounterStart(&hhrtim1, HRTIM_TIMERID_MASTER );
 	
-	HAL_HRTIM_WaveformOutputStart(&hhrtim1, HRTIM_OUTPUT_TA1|HRTIM_OUTPUT_TA2); 	//ÂêØÂä®
+	HAL_HRTIM_WaveformOutputStart(&hhrtim1, HRTIM_OUTPUT_TA1|HRTIM_OUTPUT_TA2); 	//∆Ù∂Ø
 	HAL_HRTIM_WaveformOutputStart(&hhrtim1, HRTIM_OUTPUT_TB1|HRTIM_OUTPUT_TB2); 
-//	HAL_HRTIM_WaveformOutputStop(&hhrtim1, HRTIM_OUTPUT_TA1|HRTIM_OUTPUT_TA2);  //ÂÖ≥Èó≠
+//  HAL_HRTIM_WaveformOutputStart(&hhrtim1, HRTIM_OUTPUT_TC1|HRTIM_OUTPUT_TC2); 	
+//	HAL_HRTIM_WaveformOutputStart(&hhrtim1, HRTIM_OUTPUT_TD1|HRTIM_OUTPUT_TD2); 
+//	HAL_HRTIM_WaveformOutputStop(&hhrtim1, HRTIM_OUTPUT_TA1|HRTIM_OUTPUT_TA2);  //πÿ±’
 //	HAL_HRTIM_WaveformOutputStop(&hhrtim1, HRTIM_OUTPUT_TB1|HRTIM_OUTPUT_TB2); 
+//	HAL_HRTIM_WaveformOutputStop(&hhrtim1, HRTIM_OUTPUT_TC1|HRTIM_OUTPUT_TC2);  
+//	HAL_HRTIM_WaveformOutputStop(&hhrtim1, HRTIM_OUTPUT_TD1|HRTIM_OUTPUT_TD2); 
 
-	__HAL_HRTIM_SETCOMPARE(&hhrtim1, HRTIM_TIMERINDEX_TIMER_A, HRTIM_COMPAREUNIT_1, 4250); //ÂàùÂßãÂåñD=0.5
+	__HAL_HRTIM_SETCOMPARE(&hhrtim1, HRTIM_TIMERINDEX_TIMER_A, HRTIM_COMPAREUNIT_1, 4250); //≥ı ºªØD=0.5
 	__HAL_HRTIM_SETCOMPARE(&hhrtim1, HRTIM_TIMERINDEX_TIMER_B, HRTIM_COMPAREUNIT_1, 4250);
+//  __HAL_HRTIM_SETCOMPARE(&hhrtim1, HRTIM_TIMERINDEX_TIMER_C, HRTIM_COMPAREUNIT_1, 4250); 
+//	__HAL_HRTIM_SETCOMPARE(&hhrtim1, HRTIM_TIMERINDEX_TIMER_D, HRTIM_COMPAREUNIT_1, 4250);
 	
 	/*---------------------------------------PR------------------------------------------*/
-  PR_init(&pr_v_ac, 0.07f, 6.0f, 0.00005f, 2 * 3.14f * 0.6f, 2 * 3.14f * 50.0f); //(PR *p, float Kp, float Kr, float Ts, float wc, float wo)
-	PR_init(&pr_i_ac, 0.08f, 9.0f, 0.00005f, 2 * 3.14f * 0.55f, 2 * 3.14f * 50.0f); //(PR *p, float Kp, float Kr, float Ts, float wc, float wo)
+  PR_init(&pr_v_ac_1, 0.07f, 6.0f, 0.00005f, 2 * 3.14f * 0.6f, 2 * 3.14f * 50.0f); //(PR *p, float Kp, float Kr, float Ts, float wc, float wo)
+	PR_init(&pr_i_ac_1, 0.08f, 9.0f, 0.00005f, 2 * 3.14f * 0.55f, 2 * 3.14f * 50.0f); //(PR *p, float Kp, float Kr, float Ts, float wc, float wo)
+//  PR_init(&pr_v_ac_2, 0.07f, 6.0f, 0.00005f, 2 * 3.14f * 0.6f, 2 * 3.14f * 50.0f); //(PR *p, float Kp, float Kr, float Ts, float wc, float wo)
+//	PR_init(&pr_i_ac_2, 0.08f, 9.0f, 0.00005f, 2 * 3.14f * 0.55f, 2 * 3.14f * 50.0f); //(PR *p, float Kp, float Kr, float Ts, float wc, float wo)
 	/*------------------------------------ADC----------------------------------------*/
 	HAL_ADCEx_Calibration_Start(&hadc1,ADC_SINGLE_ENDED);
-	HAL_ADC_Start_DMA(&hadc1,(uint32_t *)AD_value,4);
-	/*------------------------------------ÔøΩÔøΩÔøΩ“±ÔøΩ---------------------------------------*/
+	HAL_ADC_Start_DMA(&hadc1,(uint32_t *)AD_value,6);
+	/*------------------------------------Sine---------------------------------------*/
 	Sine_wave_Init();
   /*------------------------------------adc_Turn-------------------------------*/
-	MID_Init(&mymid_IO,20000.0f/50.0f);
-	MID_Init(&mymid_UO,20000.0f/50.0f);  
+	MID_Init(&mymid_IO_1,20000.0f/50.0f);
+	MID_Init(&mymid_UO_1,20000.0f/50.0f);  
+//  MID_Init(&mymid_IO_2,20000.0f/50.0f);
+//	MID_Init(&mymid_UO_2,20000.0f/50.0f);  
 //	RMS_init(&myrms_IO,20000.0f/20.0f,1.248f,0);
 //	RMS_init(&myrms_UO,20000.0f/20.0f,1.03713f,0);
   /*------------------------------------OLED-------------------------------*/
@@ -151,11 +163,11 @@ int main(void)
 			Vofa_JustFloat_multiple(7,
 	(float)AD_value[0],
 		(float)AD_value[1],
-		 (float)pr_i_ac.vi,
-			(float)pr_v_ac.vo,
-				 (float)real_data.UO, 
-						(float)real_data.IO,
-							(float)pr_i_ac.out);
+		 (float)pr_i_ac_1.vi,
+			(float)pr_v_ac_1.vo,
+				 (float)real_data.UO_1, 
+						(float)real_data.IO_1,
+							(float)pr_i_ac_1.out);
   }
   /* USER CODE END 3 */
 }
@@ -208,13 +220,13 @@ void SystemClock_Config(void)
 /* USER CODE BEGIN 4 */
 void HAL_HRTIM_RepetitionEventCallback(HRTIM_HandleTypeDef *hhrtim,uint32_t TimerIdx)
 {
-	//*************************Á¶ªÁΩë***************************// 
+	//*************************¿ÎÕ¯***************************// 
 				if (TimerIdx == HRTIM_TIMERINDEX_TIMER_A) 
 				{
 					
 						ADC_to_value();
-//					RMS_Cal(&myrms_UO,real_data.UO);
-//					RMS_Cal(&myrms_IO,real_data.IO);
+//					RMS_Cal(&myrms_UO,real_data.UO_1);
+//					RMS_Cal(&myrms_IO,real_data.IO_1);
 //					if(state_now == state_on)
 //					{
 //						v_control_Li();
@@ -226,17 +238,17 @@ void HAL_HRTIM_RepetitionEventCallback(HRTIM_HandleTypeDef *hhrtim,uint32_t Time
 					
 			  }
 				
-//	//*************************Âπ∂ÁΩë*****************************//
+//	//*************************≤¢Õ¯*****************************//
 //				
 ///**
-// * @param state 100  ÁªßÁîµÂô®Âê∏ÂêàÂâç			ÁîµÂéãÁéØÂºÄÂêØ
-// * @param state 200  ÁªßÁîµÂô®Âê∏ÂêàËøáÊ∏°Êúü	ÁîµÂéãÁéØ‰øùÊåÅ Á®≥ÂÆö3‰∏™Ê≠£Âº¶Âë®Êúü
-// * @param state 300  ÁªßÁîµÂô®ÂÆåÂÖ®Âê∏ÂêàÂêé  ÁîµÊµÅÁéØÂºÄÂêØ
+// * @param state 100  ºÃµÁ∆˜Œ¸∫œ«∞			µÁ—πª∑ø™∆Ù
+// * @param state 200  ºÃµÁ∆˜Œ¸∫œπ˝∂…∆⁄	µÁ—πª∑±£≥÷ Œ»∂®3∏ˆ’˝œ“÷‹∆⁄
+// * @param state 300  ºÃµÁ∆˜ÕÍ»´Œ¸∫œ∫Û  µÁ¡˜ª∑ø™∆Ù
 // */
 // /**
-// * @param cnt  400	 1‰∏™Ê≠£Âº¶Âë®Êúü  0.02Áßí
-// * @param cnt  800	 2‰∏™Ê≠£Âº¶Âë®Êúü  0.04Áßí
-// * @param cnt  1200	 3‰∏™Ê≠£Âº¶Âë®Êúü  0.06Áßí
+// * @param cnt  400	 1∏ˆ’˝œ“÷‹∆⁄  0.02√Î
+// * @param cnt  800	 2∏ˆ’˝œ“÷‹∆⁄  0.04√Î
+// * @param cnt  1200	 3∏ˆ’˝œ“÷‹∆⁄  0.06√Î
 // */				
 //				if (TimerIdx == HRTIM_TIMERINDEX_TIMER_A) 
 //				{
@@ -265,7 +277,7 @@ void HAL_HRTIM_RepetitionEventCallback(HRTIM_HandleTypeDef *hhrtim,uint32_t Time
 //							break;
 //							
 //							case Grid_ing:
-//							HAL_GPIO_WritePin(GPIOB,GPIO_PIN_9,GPIO_PIN_SET);//ÂºÄÂêØÁªßÁîµÂô®		
+//							HAL_GPIO_WritePin(GPIOB,GPIO_PIN_9,GPIO_PIN_SET);//ø™∆ÙºÃµÁ∆˜		
 //							
 //							currentState = Grid_on;
 //							state = 300;
