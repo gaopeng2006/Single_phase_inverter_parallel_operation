@@ -1,0 +1,1 @@
+single_phase_inverter_parallel_operation\startup_stm32g474xx.o: startup_stm32g474xx.s
