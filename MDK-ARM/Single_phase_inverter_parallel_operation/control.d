@@ -45,3 +45,4 @@ single_phase_inverter_parallel_operation\control.o: E:\Keil5\ARM\ARMCC\Bin\..\in
 single_phase_inverter_parallel_operation\control.o: E:\Keil5\ARM\ARMCC\Bin\..\include\float.h
 single_phase_inverter_parallel_operation\control.o: E:\Keil5\ARM\ARMCC\Bin\..\include\limits.h
 single_phase_inverter_parallel_operation\control.o: PLL.h
+single_phase_inverter_parallel_operation\control.o: PQ.h

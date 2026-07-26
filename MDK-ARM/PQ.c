@@ -8,6 +8,8 @@
 PQ pq_1;
 PQ pq_2;
 
+DROOP droop_1;
+DROOP droop_2;
 
 void PQ_Init(PQ *p,float w0)
 {
@@ -59,11 +61,11 @@ void Droop_calc(DROOP *p,float P_in,float Q_in)
 	p->new_Wref = p->Wref - (p->P_in * p->m);
 	p->new_Eref = p->Eref - (p->Q_in * p->n);
 	
-	//****角速度限幅-即限制频率（49Hz-51Hz）
+	//****角速度限幅-即限制频率（49Hz-51Hz）*****
 	if(p->new_Wref >= 320.4424452f) p->new_Wref = 320.4424452f;
 	if(p->new_Wref <= 307.8760748f) p->new_Wref = 307.8760748f;
 	
-	p->theta += p->Ts * p->new_Wref;
+	p->theta = p->theta + p->Ts * p->new_Wref;
 	
 	//*****角度周期性变化*****
 	if(p->theta > 6.283185307f)  p->theta -= 6.283185307f;

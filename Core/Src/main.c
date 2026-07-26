@@ -130,22 +130,26 @@ int main(void)
 	__HAL_HRTIM_SETCOMPARE(&hhrtim1, HRTIM_TIMERINDEX_TIMER_D, HRTIM_COMPAREUNIT_1, 4250);
 	
 	/*---------------------------------------PR------------------------------------------*/
-//  PR_init(&pr_v_ac_1, 0.02f, 3.6f, 0.00005f, 2 * 3.14f * 0.55f, 2 * 3.14f * 50.0f); //(PR *p, float Kp, float Kr, float Ts, float wc, float wo)
-//	PR_init(&pr_i_ac_1, 0.03f, 5.6f, 0.00005f, 2 * 3.14f * 0.6f, 2 * 3.14f * 50.0f); //(PR *p, float Kp, float Kr, float Ts, float wc, float wo)
-  PR_init(&pr_v_ac_2, 0.01f, 3.2f, 0.00005f, 2 * 3.14f * 0.55f, 2 * 3.14f * 50.0f); //(PR *p, float Kp, float Kr, float Ts, float wc, float wo)
-	PR_init(&pr_i_ac_2, 0.02f, 4.8f, 0.00005f, 2 * 3.14f * 0.6f, 2 * 3.14f * 50.0f); //(PR *p, float Kp, float Kr, float Ts, float wc, float wo)
+//  PR_init(&pr_v_ac_1, 0.02f, 5.2f, 0.00005f, 2 * 3.14f * 0.55f, 2 * 3.14f * 50.0f); //(PR *p, float Kp, float Kr, float Ts, float wc, float wo)
+//	PR_init(&pr_i_ac_1, 0.03f, 8.1f, 0.00005f, 2 * 3.14f * 0.6f, 2 * 3.14f * 50.0f); //(PR *p, float Kp, float Kr, float Ts, float wc, float wo)
+  PR_init(&pr_v_ac_2, 0.02f, 6.8f, 0.00005f, 2 * 3.14f * 0.55f, 2 * 3.14f * 50.0f); //(PR *p, float Kp, float Kr, float Ts, float wc, float wo)
+	PR_init(&pr_i_ac_2, 0.03f, 8.1f, 0.00005f, 2 * 3.14f * 0.6f, 2 * 3.14f * 50.0f); //(PR *p, float Kp, float Kr, float Ts, float wc, float wo)
 	/*------------------------------------ADC----------------------------------------*/
 	HAL_ADCEx_Calibration_Start(&hadc1,ADC_SINGLE_ENDED);
 	HAL_ADC_Start_DMA(&hadc1,(uint32_t *)AD_value,6);
 	/*------------------------------------Sine---------------------------------------*/
 	Sine_wave_Init();
+	 /*-------------------------------SOGI-------------------------------*/	 
+  SOGI_Init(&sogi_U2,50.0f,1.0f,0.00005f);
+  SOGI_Init(&sogi_I2,50.0f,1.0f,0.00005f);
+	 /*-------------------------------PQ-Droop-------------------------------*/
+	PQ_Init(&pq_2,314.15926f);
+	Droop_Init(&droop_2, 0.00001f , 0.00001f , 8 * 1.414f , 314.15926f , 0.0f , 0.00005f );//(DROOP *p,float m,float n,float Eref,float Wref,float L_virtual,float Ts)
   /*------------------------------------adc_Turn-------------------------------*/
 //	MID_Init(&mymid_IO_1,20000.0f/50.0f);
 //	MID_Init(&mymid_UO_1,20000.0f/50.0f); 
 	MID_Init(&mymid_IO_2,20000.0f/50.0f);
 	MID_Init(&mymid_UO_2,20000.0f/50.0f); 	
-//  MID_Init(&mymid_IO_2,20000.0f/50.0f);
-//	MID_Init(&mymid_UO_2,20000.0f/50.0f);  
 //	RMS_init(&myrms_IO,20000.0f/20.0f,1.248f,0);
 //	RMS_init(&myrms_UO,20000.0f/20.0f,1.03713f,0);
   /*------------------------------------OLED-------------------------------*/
@@ -164,10 +168,10 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
 			Vofa_JustFloat_multiple(7,
-	(float)AD_value[2],
-		(float)AD_value[3],
-		 (float)pr_i_ac_2.vi,
-			(float)pr_v_ac_2.vo,
+	(float)pq_2.P_out,
+		(float)pq_2.Q_out,
+		 (float)pr_v_ac_2.vi,
+			(float)droop_2.out,
 				 (float)real_data.UO_2, 
 						(float)real_data.IO_2,
 							(float)pr_i_ac_2.out);
@@ -228,6 +232,9 @@ void HAL_HRTIM_RepetitionEventCallback(HRTIM_HandleTypeDef *hhrtim,uint32_t Time
 				{
 					
 							ADC_to_value();
+					
+							PQ_calc(&pq_2 , &sogi_U2 , &sogi_I2 , droop_2.new_Wref , real_data.UO_2 , real_data.IO_2 );
+							Droop_calc(&droop_2,pq_2.P_out,pq_2.Q_out);
 					
 //						v_control_Li_1();
 //						i_control_Li_1();

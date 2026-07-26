@@ -41,4 +41,10 @@ typedef struct
 void Droop_Init(DROOP *p,float m,float n,float Eref,float Wref,float L_virtual,float Ts);
 void Droop_calc(DROOP *p,float P_in,float Q_in);
 
+extern PQ pq_1;
+extern PQ pq_2;
+
+extern DROOP droop_1;
+extern DROOP droop_2;
+
 #endif
