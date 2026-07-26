@@ -37,6 +37,7 @@
 #include <stdio.h>
 #include <stdarg.h>
 #include "PLL.h"
+#include "PQ.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/

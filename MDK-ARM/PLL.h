@@ -33,9 +33,11 @@ void SOGI_Update(SOGI *sogi,float input);
 void PLL_Update(SOGI *sogi);
 void SOGI_Frequency_Update(SOGI *sogi);
 
-extern SOGI sogi_U;
-extern SOGI sogi_I;
+extern SOGI sogi_U1;
+extern SOGI sogi_I1;
 extern SOGI sogi_B;
+extern SOGI sogi_U2;
+extern SOGI sogi_I2;
 
 
 

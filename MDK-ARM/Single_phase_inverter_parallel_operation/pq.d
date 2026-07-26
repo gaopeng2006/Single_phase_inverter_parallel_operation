@@ -44,4 +44,5 @@ single_phase_inverter_parallel_operation\pq.o: ../Middlewares/ST/ARM/DSP/Inc/arm
 single_phase_inverter_parallel_operation\pq.o: E:\Keil5\ARM\ARMCC\Bin\..\include\string.h
 single_phase_inverter_parallel_operation\pq.o: E:\Keil5\ARM\ARMCC\Bin\..\include\float.h
 single_phase_inverter_parallel_operation\pq.o: E:\Keil5\ARM\ARMCC\Bin\..\include\limits.h
+single_phase_inverter_parallel_operation\pq.o: PQ.h
 single_phase_inverter_parallel_operation\pq.o: PLL.h

@@ -3,9 +3,12 @@
 #include "arm_math.h"
 #include <math.h>
 
-SOGI sogi_U;
-SOGI sogi_I;
+SOGI sogi_U1;
+SOGI sogi_I1;
 SOGI sogi_B;
+SOGI sogi_U2;
+SOGI sogi_I2;
+
 
 //**************************************SOGI二阶广义积分器初始化**********************//
 void SOGI_Init(SOGI*sogi,float Frequency,float k,float sogi_t)

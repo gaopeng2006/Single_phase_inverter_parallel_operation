@@ -55,3 +55,4 @@ single_phase_inverter_parallel_operation\main.o: E:\Keil5\ARM\ARMCC\Bin\..\inclu
 single_phase_inverter_parallel_operation\main.o: E:\Keil5\ARM\ARMCC\Bin\..\include\stdio.h
 single_phase_inverter_parallel_operation\main.o: E:\Keil5\ARM\ARMCC\Bin\..\include\stdarg.h
 single_phase_inverter_parallel_operation\main.o: ../MDK-ARM/PLL.h
+single_phase_inverter_parallel_operation\main.o: ../MDK-ARM/PQ.h
