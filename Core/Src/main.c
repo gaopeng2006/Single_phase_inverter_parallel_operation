@@ -169,7 +169,7 @@ int main(void)
 			(float)pr_v_ac_2.vo,
 				 (float)real_data.UO_2, 
 						(float)real_data.IO_2,
-							(float)pr_v_ac_1.out);
+							(float)pr_v_ac_2.out);
   }
   /* USER CODE END 3 */
 }
@@ -228,7 +228,7 @@ void HAL_HRTIM_RepetitionEventCallback(HRTIM_HandleTypeDef *hhrtim,uint32_t Time
 					
 							ADC_to_value();
 					
-						v_control_Li_1();
+						v_control_Li_2();
 //						i_control_Li_1();
 //							v_control_Li_2();
 //						i_control_Li_2();
