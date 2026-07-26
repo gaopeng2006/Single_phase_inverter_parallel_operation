@@ -22,7 +22,7 @@ void MID_Init(MID *mid,uint16_t cycle_cnt)
 {
 	mid->current_count = 0;
 	mid->cycle_count = cycle_cnt;
-	mid->result = 0;
+	mid->result = 2048;
 	mid->sum = 0;
 }
 
