@@ -22,6 +22,8 @@
 #include "dma.h"
 #include "hrtim.h"
 #include "i2c.h"
+#include "stm32g474xx.h"
+#include "stm32g4xx_hal_gpio.h"
 #include "usart.h"
 #include "gpio.h"
 
@@ -128,12 +130,14 @@ int main(void)
 	__HAL_HRTIM_SETCOMPARE(&hhrtim1, HRTIM_TIMERINDEX_TIMER_B, HRTIM_COMPAREUNIT_1, 4250);
   __HAL_HRTIM_SETCOMPARE(&hhrtim1, HRTIM_TIMERINDEX_TIMER_C, HRTIM_COMPAREUNIT_1, 4250); 
 	__HAL_HRTIM_SETCOMPARE(&hhrtim1, HRTIM_TIMERINDEX_TIMER_D, HRTIM_COMPAREUNIT_1, 4250);
+	/*---------------------------------------继电器------------------------------------------*/	
+	HAL_GPIO_WritePin(GPIOB,GPIO_PIN_10,GPIO_PIN_RESET);
 	
 	/*---------------------------------------PR------------------------------------------*/
-  PR_init(&pr_v_ac_1, 0.015f, 6.7f, 0.00005f, 2 * 3.14f * 0.55f, 2 * 3.14f * 50.0f); //(PR *p, float Kp, float Kr, float Ts, float wc, float wo)
-	PR_init(&pr_i_ac_1, 0.025f, 8.1f, 0.00005f, 2 * 3.14f * 0.6f, 2 * 3.14f * 50.0f); //(PR *p, float Kp, float Kr, float Ts, float wc, float wo)
-  PR_init(&pr_v_ac_2, 0.015f, 6.7f, 0.00005f, 2 * 3.14f * 0.55f, 2 * 3.14f * 50.0f); //(PR *p, float Kp, float Kr, float Ts, float wc, float wo)
-	PR_init(&pr_i_ac_2, 0.025f, 8.1f, 0.00005f, 2 * 3.14f * 0.6f, 2 * 3.14f * 50.0f); //(PR *p, float Kp, float Kr, float Ts, float wc, float wo)
+  PR_init(&pr_v_ac_1, 0.015f, 5.6f, 0.00005f, 2 * 3.14f * 0.55f, 2 * 3.14f * 50.0f); //(PR *p, float Kp, float Kr, float Ts, float wc, float wo)
+	PR_init(&pr_i_ac_1, 0.025f, 7.8f, 0.00005f, 2 * 3.14f * 0.6f, 2 * 3.14f * 50.0f); //(PR *p, float Kp, float Kr, float Ts, float wc, float wo)
+  PR_init(&pr_v_ac_2, 0.015f, 4.2f, 0.00005f, 2 * 3.14f * 0.55f, 2 * 3.14f * 50.0f); //(PR *p, float Kp, float Kr, float Ts, float wc, float wo)
+	PR_init(&pr_i_ac_2, 0.025f, 6.0f, 0.00005f, 2 * 3.14f * 0.6f, 2 * 3.14f * 50.0f); //(PR *p, float Kp, float Kr, float Ts, float wc, float wo)
 	/*------------------------------------ADC----------------------------------------*/
 	HAL_ADCEx_Calibration_Start(&hadc1,ADC_SINGLE_ENDED);
 	HAL_ADC_Start_DMA(&hadc1,(uint32_t *)AD_value,6);
@@ -146,16 +150,14 @@ int main(void)
   SOGI_Init(&sogi_I2,50.0f,1.0f,0.00005f);
 	 /*-------------------------------PQ-Droop-------------------------------*/
 	PQ_Init(&pq_1,314.15926f);
-	Droop_Init(&droop_1, 0.00001f , 0.00001f , 8 * 1.414f , 314.15926f , 0.0f , 0.00005f );//(DROOP *p,float m,float n,float Eref,float Wref,float L_virtual,float Ts)
+	Droop_Init(&droop_1, 0.0001f , 0.0001f , 8 * 1.414f , 314.15926f , 0.0f , 0.00005f );//(DROOP *p,float m,float n,float Eref,float Wref,float L_virtual,float Ts)
 	PQ_Init(&pq_2,314.15926f);
-	Droop_Init(&droop_2, 0.00001f , 0.00001f , 8 * 1.414f , 314.15926f , 0.0f , 0.00005f );//(DROOP *p,float m,float n,float Eref,float Wref,float L_virtual,float Ts)
+	Droop_Init(&droop_2, 0.0001f , 0.0001f , 8 * 1.414f , 314.15926f , 0.0f , 0.00005f );//(DROOP *p,float m,float n,float Eref,float Wref,float L_virtual,float Ts)
   /*------------------------------------adc_Turn-------------------------------*/
 	MID_Init(&mymid_IO_1,20000.0f/50.0f);
 	MID_Init(&mymid_UO_1,20000.0f/50.0f); 
 	MID_Init(&mymid_IO_2,20000.0f/50.0f);
 	MID_Init(&mymid_UO_2,20000.0f/50.0f); 	
-//	RMS_init(&myrms_IO,20000.0f/20.0f,1.248f,0);
-//	RMS_init(&myrms_UO,20000.0f/20.0f,1.03713f,0);
   /*------------------------------------OLED-------------------------------*/
 //	OLED_Init();
 //	OLED_Clear();
@@ -171,14 +173,15 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-			Vofa_JustFloat_multiple(7,
-	(float)AD_value[2],
-		(float)AD_value[3],
-		 (float)pr_v_ac_1.vi,
+			Vofa_JustFloat_multiple(8,
+	(float)state,
+		(float)droop_1.out,
+		 (float)droop_2.out,
 			(float)real_data.UO_1,
 				(float)real_data.IO_1,
 				 (float)real_data.UO_2, 
-						(float)real_data.IO_2);
+						(float)real_data.IO_2,
+							(float)pr_i_ac_1.out);
 							
   }
   /* USER CODE END 3 */
@@ -233,23 +236,91 @@ void SystemClock_Config(void)
 void HAL_HRTIM_RepetitionEventCallback(HRTIM_HandleTypeDef *hhrtim,uint32_t TimerIdx)
 {
 	//*************************离网***************************// 
-				if (TimerIdx == HRTIM_TIMERINDEX_TIMER_A) 
+				// if (TimerIdx == HRTIM_TIMERINDEX_TIMER_A) 
+				// {
+					
+				// 		ADC_to_value();
+					
+					
+				// 		PQ_calc(&pq_1 , &sogi_U1 , &sogi_I1 , droop_1.new_Wref , real_data.UO_1 , real_data.IO_1 );
+				// 		Droop_calc(&droop_1,pq_1.P_out,pq_1.Q_out);
+					
+				// 		PQ_calc(&pq_2 , &sogi_U2 , &sogi_I2 , droop_2.new_Wref , real_data.UO_2 , real_data.IO_2 );
+				// 		Droop_calc(&droop_2,pq_2.P_out,pq_2.Q_out);					
+					
+				// 		v_control_Li_1();
+				// 		i_control_Li_1();
+				// 		v_control_Li_2();
+				// 		i_control_Li_2();
+					
+			  // }
+
+	//*************************离网并机-一单机先带载二单机后并入***************************// 
+  if (TimerIdx == HRTIM_TIMERINDEX_TIMER_A) 
 				{
 					
 						ADC_to_value();
-					
+          
+            switch (coop_State) {
+							
+							case Coop_off:
+								
+							break;
+								
+              case Coop_first:
+              state = 100;
+              PQ_calc(&pq_1 , &sogi_U1 , &sogi_I1 , droop_1.new_Wref , real_data.UO_1 , real_data.IO_1 );
+              Droop_calc(&droop_1,pq_1.P_out,pq_1.Q_out);
+              v_control_Li_1();
+						  i_control_Li_1();
+							
+							HRTIM1->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_C].CMP1xR = pr_i_ac_1.out;//二号机空开预同步中
+							HRTIM1->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_D].CMP1xR = pr_i_ac_1.out;		
+							
+							PLL_Update(&sogi_U1);								//PLL锁相提取相位角theta
+              
+							droop_2.theta = sogi_U1.theta;     //相位角预同步 为并机后无缝衔接做准备
+							ref_v.reference2 = droop_1.out;
+							droop_2.out = droop_1.out;
+							
+							// 让二号机的 SOGI 也在后台运行 
+							// 用锁到的频率驱动，让 SOGI 内部状态稳定 
+							float w_suo = sogi_U1.wo;  // PLL 锁到的频率 
+							PQ_calc(&pq_2, &sogi_U2, &sogi_I2, w_suo, real_data.UO_1, real_data.IO_1); //SOGI预同步 使用一号机						
 
-					
-						PQ_calc(&pq_1 , &sogi_U1 , &sogi_I1 , droop_1.new_Wref , real_data.UO_1 , real_data.IO_1 );
-						Droop_calc(&droop_1,pq_1.P_out,pq_1.Q_out);
-					
-						PQ_calc(&pq_2 , &sogi_U2 , &sogi_I2 , droop_2.new_Wref , real_data.UO_2 , real_data.IO_2 );
-						Droop_calc(&droop_2,pq_2.P_out,pq_2.Q_out);					
-					
-						v_control_Li_1();
-						i_control_Li_1();
-						v_control_Li_2();
-						i_control_Li_2();
+              relay_cnt++;
+
+              if(relay_cnt >= 8000)
+              {
+								state = 300;
+                coop_State = Coop_on;
+								HAL_GPIO_WritePin(GPIOB,GPIO_PIN_10,GPIO_PIN_SET);//open 继电器
+                relay_cnt = 0;
+              }
+              
+              break;
+
+              case Coop_on:
+              state = 300;
+							real_data.UO_2 = real_data.UO_1;
+              PQ_calc(&pq_1 , &sogi_U1 , &sogi_I1 , droop_1.new_Wref , real_data.UO_1 , real_data.IO_1 );
+              Droop_calc(&droop_1,pq_1.P_out,pq_1.Q_out);
+              PQ_calc(&pq_2 , &sogi_U2 , &sogi_I2 , droop_2.new_Wref , real_data.UO_2 , real_data.IO_2 );
+						  Droop_calc(&droop_2,pq_2.P_out,pq_2.Q_out);
+							
+              v_control_Li_1();
+						  i_control_Li_1();
+
+              ref_v.reference2 = droop_2.out;	
+
+              v_control_Li_2();
+						  i_control_Li_2();
+              
+              protect();
+              
+              break;
+							
+            }
 					
 			  }
 				
@@ -292,7 +363,7 @@ void HAL_HRTIM_RepetitionEventCallback(HRTIM_HandleTypeDef *hhrtim,uint32_t Time
 //							break;
 //							
 //							case Grid_ing:
-//							HAL_GPIO_WritePin(GPIOB,GPIO_PIN_9,GPIO_PIN_SET);//stop 继电器
+//							HAL_GPIO_WritePin(GPIOB,GPIO_PIN_9,GPIO_PIN_SET);//open 继电器
 //							
 //							currentState = Grid_on;
 //							state = 300;

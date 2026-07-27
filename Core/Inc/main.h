@@ -32,6 +32,7 @@ extern "C" {
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 extern uint16_t AD_value[6];
+extern HRTIM_HandleTypeDef hhrtim1;
 /* USER CODE END Includes */
 
 /* Exported types ------------------------------------------------------------*/

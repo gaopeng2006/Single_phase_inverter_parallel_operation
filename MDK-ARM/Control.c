@@ -9,6 +9,7 @@
 extern HRTIM_HandleTypeDef hhrtim1;
 
 Grid_State currentState = Grid_wait;
+Cooperation_State coop_State = Coop_first;
 
 uint16_t i;
 float sine_wave[400];
@@ -51,12 +52,13 @@ void v_control_Li_1()
 //		HRTIM1->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_B].CMP1xR = pr_v_ac_1.out;
 	//*******下垂控制无虚拟阻抗闭环*************************************************
 
+//		theta = theta + 2 * 3.1415926f * 50 * 0.00005f;
+//		if(theta > 6.2831853f) theta -= 6.2831853f;
+	
 //		ref_v.reference1 = arm_sin_f32(theta) * 1.414214f *  10.0f;
 //		ref_v.reference1 = droop_1.out;
 		
-		theta = theta + 2 * 3.1415926f * 50 * 0.00005f;
-		if(theta > 6.2831853f) theta -= 6.2831853f;
-		
+
 		pr_v_ac_1.vi = (droop_1.out - real_data.UO_1);
 		PR_calc(&pr_v_ac_1); 
 }
@@ -71,8 +73,8 @@ void i_control_Li_1()
 	
 		pr_i_ac_1.out =pr_i_ac_1.vo * 4250 + 4250;
 	
-//		if(pr_i_ac_1.out >= 8450) pr_i_ac_1.out = 8450;
-//		if(pr_i_ac_1.out <= 50) pr_i_ac_1.out = 50;
+//		if(pr_i_ac_1.out >= 8490) pr_i_ac_1.out = 8490;
+//		if(pr_i_ac_1.out <= 10) pr_i_ac_1.out = 10;
 	
 		HRTIM1->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_A].CMP1xR = pr_i_ac_1.out;//调制波载入
 		HRTIM1->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_B].CMP1xR = pr_i_ac_1.out;
@@ -102,15 +104,15 @@ void v_control_Li_2()
 	
 	//*******下垂控制无虚拟阻抗闭环*************************************************
 
+//		theta = theta + 2 * 3.1415926f * 50 * 0.00005f;
+//		if(theta > 6.2831853f) theta -= 6.2831853f;
+
 //		ref_v.reference2 = arm_sin_f32(theta) * 1.414214f *  10.0f;
 //		ref_v.reference2 = droop_2.out;
+
 		
-		theta = theta + 2 * 3.1415926f * 50 * 0.00005f;
-		if(theta > 6.2831853f) theta -= 6.2831853f;
-		
-		pr_v_ac_2.vi = (droop_2.out - real_data.UO_2);
+		pr_v_ac_2.vi = (ref_v.reference2 - real_data.UO_2) * 0.1f;
 		PR_calc(&pr_v_ac_2); 
-		
 		
 		
 }
@@ -123,10 +125,11 @@ void i_control_Li_2()
 	
 		PR_calc(&pr_i_ac_2); //PR控制器计算
 	
-		pr_i_ac_2.out =pr_i_ac_2.vo * 4250 + 4250;
+//		pr_i_ac_2.out =pr_i_ac_2.vo * 4250 + 4250;
+			pr_i_ac_2.out =pr_i_ac_2.vo + pr_i_ac_1.out;
 	
-//		if(pr_i_ac_2.out >= 8450) pr_i_ac_2.out = 8450;
-//		if(pr_i_ac_2.out <= 50) pr_i_ac_2.out = 50;
+//		if(pr_i_ac_2.out >= 8490) pr_i_ac_2.out = 8490;
+//		if(pr_i_ac_2.out <= 10) pr_i_ac_2.out = 10;
 	
 		HRTIM1->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_C].CMP1xR = pr_i_ac_2.out;//调制波载入
 		HRTIM1->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_D].CMP1xR = pr_i_ac_2.out;
@@ -169,10 +172,15 @@ void protect(void)
 {
 	if((real_data.IO_1 >= 3.0f)||(real_data.IO_1 <= -3.0f))
 	{
+		count++;
+		if(count >= 200){
 		HAL_HRTIM_WaveformOutputStop(&hhrtim1, HRTIM_OUTPUT_TA1|HRTIM_OUTPUT_TA2); //关闭TIMER_A的波形输出
 		HAL_HRTIM_WaveformOutputStop(&hhrtim1, HRTIM_OUTPUT_TB1|HRTIM_OUTPUT_TB2); //关闭TIMER_E的波形输出
-		HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,GPIO_PIN_RESET);//关闭继电器
+		HAL_HRTIM_WaveformOutputStop(&hhrtim1, HRTIM_OUTPUT_TC1|HRTIM_OUTPUT_TC2); //关闭TIMER_A的波形输出
+		HAL_HRTIM_WaveformOutputStop(&hhrtim1, HRTIM_OUTPUT_TD1|HRTIM_OUTPUT_TD2); //关闭TIMER_E的波形输出
+		HAL_GPIO_WritePin(GPIOB,GPIO_PIN_10,GPIO_PIN_RESET);//关闭继电器
+		coop_State = Coop_off;
 		state = 100;	
-							
+		}					
 	}
 }

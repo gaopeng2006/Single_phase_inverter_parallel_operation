@@ -1,9 +1,4 @@
 single_phase_inverter_parallel_operation\control.o: Control.c
-single_phase_inverter_parallel_operation\control.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h
-single_phase_inverter_parallel_operation\control.o: ../Core/Inc/stm32g4xx_hal_conf.h
-single_phase_inverter_parallel_operation\control.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h
-single_phase_inverter_parallel_operation\control.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h
-single_phase_inverter_parallel_operation\control.o: ../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h
 single_phase_inverter_parallel_operation\control.o: ../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g474xx.h
 single_phase_inverter_parallel_operation\control.o: ../Drivers/CMSIS/Include/core_cm4.h
 single_phase_inverter_parallel_operation\control.o: E:\Keil5\ARM\ARMCC\Bin\..\include\stdint.h
@@ -12,6 +7,11 @@ single_phase_inverter_parallel_operation\control.o: ../Drivers/CMSIS/Include/cms
 single_phase_inverter_parallel_operation\control.o: ../Drivers/CMSIS/Include/cmsis_armcc.h
 single_phase_inverter_parallel_operation\control.o: ../Drivers/CMSIS/Include/mpu_armv7.h
 single_phase_inverter_parallel_operation\control.o: ../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h
+single_phase_inverter_parallel_operation\control.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h
+single_phase_inverter_parallel_operation\control.o: ../Core/Inc/stm32g4xx_hal_conf.h
+single_phase_inverter_parallel_operation\control.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h
+single_phase_inverter_parallel_operation\control.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h
+single_phase_inverter_parallel_operation\control.o: ../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h
 single_phase_inverter_parallel_operation\control.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h
 single_phase_inverter_parallel_operation\control.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h
 single_phase_inverter_parallel_operation\control.o: E:\Keil5\ARM\ARMCC\Bin\..\include\stddef.h
