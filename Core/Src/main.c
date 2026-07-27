@@ -130,24 +130,28 @@ int main(void)
 	__HAL_HRTIM_SETCOMPARE(&hhrtim1, HRTIM_TIMERINDEX_TIMER_D, HRTIM_COMPAREUNIT_1, 4250);
 	
 	/*---------------------------------------PR------------------------------------------*/
-//  PR_init(&pr_v_ac_1, 0.02f, 5.2f, 0.00005f, 2 * 3.14f * 0.55f, 2 * 3.14f * 50.0f); //(PR *p, float Kp, float Kr, float Ts, float wc, float wo)
-//	PR_init(&pr_i_ac_1, 0.03f, 8.1f, 0.00005f, 2 * 3.14f * 0.6f, 2 * 3.14f * 50.0f); //(PR *p, float Kp, float Kr, float Ts, float wc, float wo)
-  PR_init(&pr_v_ac_2, 0.02f, 6.8f, 0.00005f, 2 * 3.14f * 0.55f, 2 * 3.14f * 50.0f); //(PR *p, float Kp, float Kr, float Ts, float wc, float wo)
-	PR_init(&pr_i_ac_2, 0.03f, 8.1f, 0.00005f, 2 * 3.14f * 0.6f, 2 * 3.14f * 50.0f); //(PR *p, float Kp, float Kr, float Ts, float wc, float wo)
+  PR_init(&pr_v_ac_1, 0.015f, 6.7f, 0.00005f, 2 * 3.14f * 0.55f, 2 * 3.14f * 50.0f); //(PR *p, float Kp, float Kr, float Ts, float wc, float wo)
+	PR_init(&pr_i_ac_1, 0.025f, 8.1f, 0.00005f, 2 * 3.14f * 0.6f, 2 * 3.14f * 50.0f); //(PR *p, float Kp, float Kr, float Ts, float wc, float wo)
+  PR_init(&pr_v_ac_2, 0.015f, 6.7f, 0.00005f, 2 * 3.14f * 0.55f, 2 * 3.14f * 50.0f); //(PR *p, float Kp, float Kr, float Ts, float wc, float wo)
+	PR_init(&pr_i_ac_2, 0.025f, 8.1f, 0.00005f, 2 * 3.14f * 0.6f, 2 * 3.14f * 50.0f); //(PR *p, float Kp, float Kr, float Ts, float wc, float wo)
 	/*------------------------------------ADC----------------------------------------*/
 	HAL_ADCEx_Calibration_Start(&hadc1,ADC_SINGLE_ENDED);
 	HAL_ADC_Start_DMA(&hadc1,(uint32_t *)AD_value,6);
 	/*------------------------------------Sine---------------------------------------*/
 	Sine_wave_Init();
 	 /*-------------------------------SOGI-------------------------------*/	 
+	SOGI_Init(&sogi_U1,50.0f,1.0f,0.00005f);
+  SOGI_Init(&sogi_I1,50.0f,1.0f,0.00005f); 
   SOGI_Init(&sogi_U2,50.0f,1.0f,0.00005f);
   SOGI_Init(&sogi_I2,50.0f,1.0f,0.00005f);
 	 /*-------------------------------PQ-Droop-------------------------------*/
+	PQ_Init(&pq_1,314.15926f);
+	Droop_Init(&droop_1, 0.00001f , 0.00001f , 8 * 1.414f , 314.15926f , 0.0f , 0.00005f );//(DROOP *p,float m,float n,float Eref,float Wref,float L_virtual,float Ts)
 	PQ_Init(&pq_2,314.15926f);
 	Droop_Init(&droop_2, 0.00001f , 0.00001f , 8 * 1.414f , 314.15926f , 0.0f , 0.00005f );//(DROOP *p,float m,float n,float Eref,float Wref,float L_virtual,float Ts)
   /*------------------------------------adc_Turn-------------------------------*/
-//	MID_Init(&mymid_IO_1,20000.0f/50.0f);
-//	MID_Init(&mymid_UO_1,20000.0f/50.0f); 
+	MID_Init(&mymid_IO_1,20000.0f/50.0f);
+	MID_Init(&mymid_UO_1,20000.0f/50.0f); 
 	MID_Init(&mymid_IO_2,20000.0f/50.0f);
 	MID_Init(&mymid_UO_2,20000.0f/50.0f); 	
 //	RMS_init(&myrms_IO,20000.0f/20.0f,1.248f,0);
@@ -168,13 +172,14 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
 			Vofa_JustFloat_multiple(7,
-	(float)pq_2.P_out,
-		(float)pq_2.Q_out,
-		 (float)pr_v_ac_2.vi,
-			(float)droop_2.out,
+	(float)AD_value[2],
+		(float)AD_value[3],
+		 (float)pr_v_ac_1.vi,
+			(float)real_data.UO_1,
+				(float)real_data.IO_1,
 				 (float)real_data.UO_2, 
-						(float)real_data.IO_2,
-							(float)pr_i_ac_2.out);
+						(float)real_data.IO_2);
+							
   }
   /* USER CODE END 3 */
 }
@@ -231,15 +236,20 @@ void HAL_HRTIM_RepetitionEventCallback(HRTIM_HandleTypeDef *hhrtim,uint32_t Time
 				if (TimerIdx == HRTIM_TIMERINDEX_TIMER_A) 
 				{
 					
-							ADC_to_value();
+						ADC_to_value();
 					
-							PQ_calc(&pq_2 , &sogi_U2 , &sogi_I2 , droop_2.new_Wref , real_data.UO_2 , real_data.IO_2 );
-							Droop_calc(&droop_2,pq_2.P_out,pq_2.Q_out);
+
 					
-//						v_control_Li_1();
-//						i_control_Li_1();
-							v_control_Li_2();
-							i_control_Li_2();
+						PQ_calc(&pq_1 , &sogi_U1 , &sogi_I1 , droop_1.new_Wref , real_data.UO_1 , real_data.IO_1 );
+						Droop_calc(&droop_1,pq_1.P_out,pq_1.Q_out);
+					
+						PQ_calc(&pq_2 , &sogi_U2 , &sogi_I2 , droop_2.new_Wref , real_data.UO_2 , real_data.IO_2 );
+						Droop_calc(&droop_2,pq_2.P_out,pq_2.Q_out);					
+					
+						v_control_Li_1();
+						i_control_Li_1();
+						v_control_Li_2();
+						i_control_Li_2();
 					
 			  }
 				

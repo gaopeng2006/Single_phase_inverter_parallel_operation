@@ -50,8 +50,8 @@ typedef struct
 
 typedef struct
 {
-	float reference;
-	float reference_1;
+	float reference1;
+	float reference2;
 }REF;
 
 

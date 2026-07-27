@@ -37,18 +37,28 @@ void v_control_Li_1()
 //		count++;
 //		if(count>=400){count -= 400;}
 	//*******闭环*************************************************
-		ref_f.reference = 50;
-		float v_reference = arm_sin_f32(theta) * 1.414214f *  10.0f; //有效值目标设定  * (V)
-		theta = theta + 2 * 3.1415926f * 50 * 0.00005f; //频率50Hz  可改变
-		if(theta > 6.2831853f) theta -= 6.2831853f;
-		
-		pr_v_ac_1.vi = (v_reference - real_data.UO_1) ; //PR控制器 误差输入信号
-		PR_calc(&pr_v_ac_1); 	//PR控制器计算
-		pr_v_ac_1.out = pr_v_ac_1.vo * 4250 + 4250; //4250校准CCR
+//		ref_f.reference = 50;
+//		float v_reference = arm_sin_f32(theta) * 1.414214f *  10.0f; //有效值目标设定  * (V)
+//		theta = theta + 2 * 3.1415926f * 50 * 0.00005f; //频率50Hz  可改变
+//		if(theta > 6.2831853f) theta -= 6.2831853f;
+//		
+//		pr_v_ac_1.vi = (v_reference - real_data.UO_1) ; //PR控制器 误差输入信号
+//		PR_calc(&pr_v_ac_1); 	//PR控制器计算
+//		pr_v_ac_1.out = pr_v_ac_1.vo * 4250 + 4250; //4250校准CCR
 		
 		
 //		HRTIM1->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_A].CMP1xR = pr_v_ac_1.out;//调制波载入 单环直接载入  双环需要注释
 //		HRTIM1->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_B].CMP1xR = pr_v_ac_1.out;
+	//*******下垂控制无虚拟阻抗闭环*************************************************
+
+//		ref_v.reference1 = arm_sin_f32(theta) * 1.414214f *  10.0f;
+//		ref_v.reference1 = droop_1.out;
+		
+		theta = theta + 2 * 3.1415926f * 50 * 0.00005f;
+		if(theta > 6.2831853f) theta -= 6.2831853f;
+		
+		pr_v_ac_1.vi = (droop_1.out - real_data.UO_1);
+		PR_calc(&pr_v_ac_1); 
 }
 
 void i_control_Li_1()
@@ -92,7 +102,8 @@ void v_control_Li_2()
 	
 	//*******下垂控制无虚拟阻抗闭环*************************************************
 
-//		ref_v.reference = arm_sin_f32(theta) * 1.414214f *  10.0f;
+//		ref_v.reference2 = arm_sin_f32(theta) * 1.414214f *  10.0f;
+//		ref_v.reference2 = droop_2.out;
 		
 		theta = theta + 2 * 3.1415926f * 50 * 0.00005f;
 		if(theta > 6.2831853f) theta -= 6.2831853f;
@@ -142,9 +153,9 @@ void i_control_Bing()
 			PLL_Update(&sogi_B);
 			SOGI_Frequency_Update(&sogi_B);
 	
-			ref_i.reference = 1.0f * 1.414f * arm_sin_f32(sogi_B.theta);
+			ref_i.reference1 = 1.0f * 1.414f * arm_sin_f32(sogi_B.theta);
 				
-			pr_i_ac_1.vi = ref_i.reference - real_data.IO_1;
+			pr_i_ac_1.vi = ref_i.reference1 - real_data.IO_1;
 	
 			PR_calc(&pr_i_ac_1);
 	
